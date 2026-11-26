@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
 import "./App.scss";
 import AppInfo from "../app-info/App-info";
@@ -15,6 +15,8 @@ const arr = [
 
 const App = () => {
   const [data, setData] = useState(arr);
+  // Работа с API пример
+  // const [data, setData] = useState([]);
   const [term, setTerm] = useState("");
   const [filter, setFilter] = useState("all");
 
@@ -64,6 +66,23 @@ const App = () => {
   const updateFilterHandler = (filter) => {
     setFilter(filter);
   };
+
+  // Работа с API пример
+  // useEffect(() => {
+  //   fetch("https://jsonplaceholder.typicode.com/todos?_start=0&_limit=5")
+  //     .then((response) => response.json())
+  //     .then((json) => {
+  //       const newArr = json.map((item) => ({
+  //         name: item.title,
+  //         id: item.id,
+  //         viewers: item.id * 10,
+  //         favourite: false,
+  //         like: false,
+  //       }));
+  //       setData(newArr)
+  //     })
+  //     .catch((err) => console.log(err));
+  // }, []);
 
   return (
     <div className="app font-monospace">
