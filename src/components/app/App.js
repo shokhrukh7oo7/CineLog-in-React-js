@@ -19,6 +19,7 @@ const App = () => {
   // const [data, setData] = useState([]);
   const [term, setTerm] = useState("");
   const [filter, setFilter] = useState("all");
+  // const [isLoading, setIsLoading] = useState(false);
 
   const onDelete = (id) => {
     const newArr = data.filter((c) => c.id !== id);
@@ -69,6 +70,7 @@ const App = () => {
 
   // Работа с API пример
   // useEffect(() => {
+  //  setIsLoading(true)
   //   fetch("https://jsonplaceholder.typicode.com/todos?_start=0&_limit=5")
   //     .then((response) => response.json())
   //     .then((json) => {
@@ -81,7 +83,8 @@ const App = () => {
   //       }));
   //       setData(newArr)
   //     })
-  //     .catch((err) => console.log(err));
+  //     .catch((err) => console.log(err))
+  //    .finally(() => setIsLoading(false))
   // }, []);
 
   return (
@@ -92,6 +95,7 @@ const App = () => {
           <SearchPanel updateTermHandler={updateTermHandler} />
           <AppFilter filter={filter} updateFilterHandler={updateFilterHandler} />
         </div>
+        {/* {isLoading && "Loading..."} */}
         <MovieList
           onToggleProp={onToggleProp}
           data={filterHandler(searchHandler(data, term), filter)}
