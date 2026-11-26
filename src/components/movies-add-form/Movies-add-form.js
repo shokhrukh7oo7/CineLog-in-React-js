@@ -10,6 +10,9 @@ const MoviewAddForm = ({ addForm }) => {
 
   const addFormHandler = (e) => {
     e.preventDefault();
+    if (state.name === "" || state.views === "") {
+      return;
+    }
     const data = { name: state.name, viewers: state.views };
     addForm(data);
     setState({ name: "", viewers: "" });
