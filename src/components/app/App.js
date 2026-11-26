@@ -19,7 +19,7 @@ const App = () => {
   const [filter, setFilter] = useState("all");
 
   const onDelete = (id) => {
-    const newArr = data.filter((c) => c.id === id);
+    const newArr = data.filter((c) => c.id !== id);
     setData(newArr);
   };
 
