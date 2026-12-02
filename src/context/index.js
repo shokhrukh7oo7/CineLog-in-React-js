@@ -31,6 +31,10 @@ const reducer = (state = initialValue, action) => {
       const { name, viewers } = payload;
       const addFormArr = { name: name, viewers: viewers, id: uuidv4(), favourite: false, like: false };
       return { ...state, data: [...state.data, addFormArr] };
+    case "ON_TERM":
+      return { ...state, term: payload };
+    case "ON_FILTER":
+      return { ...state, filter: payload };
     default:
       return { state };
   }

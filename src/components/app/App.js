@@ -14,22 +14,9 @@ const arr = [
 ];
 
 const App = () => {
-  const [data, setData] = useState(arr);
-  // Работа с API пример
-  // const [data, setData] = useState([]);
-  const [term, setTerm] = useState("");
-  const [filter, setFilter] = useState("all");
   const [isLoading, setIsLoading] = useState(false);
 
-  const { state, dispatch } = useContext(Context);
-
-  const updateTermHandler = (term) => {
-    setTerm(term);
-  };
-
-  const updateFilterHandler = (filter) => {
-    setFilter(filter);
-  };
+  const { _, dispatch } = useContext(Context);
 
   // Работа с API пример
   useEffect(() => {
@@ -44,7 +31,6 @@ const App = () => {
           favourite: false,
           like: false,
         }));
-        setData(newArr);
         dispatch({ type: "GET_DATA", payload: newArr });
       })
       .catch((err) => console.log(err))
@@ -56,8 +42,8 @@ const App = () => {
       <div className="content">
         <AppInfo />
         <div className="search-panel">
-          <SearchPanel updateTermHandler={updateTermHandler} />
-          <AppFilter filter={filter} updateFilterHandler={updateFilterHandler} />
+          <SearchPanel />
+          <AppFilter />
         </div>
         {isLoading && "Loading..."}
         <MovieList />

@@ -1,14 +1,18 @@
+import { useContext } from "react";
 import "./App-filter.scss";
+import { Context } from "../../context";
 
-const AppFilter = ({updateFilterHandler, filter}) => {
+const AppFilter = () => {
+  const { state, dispatch } = useContext(Context);
+
   return (
     <div className="btn-group">
       {btnsArr.map((btn) => (
         <button
           key={btn.name}
-          className={`btn ${filter === btn.name ? "btn-dark" : "btn-outline-dark"}`}
+          className={`btn ${state.filter === btn.name ? "btn-dark" : "btn-outline-dark"}`}
           type="button"
-          onClick={() => updateFilterHandler(btn.name)}
+          onClick={() => dispatch({ type: "ON_FILTER", payload: btn.name })}
         >
           {btn.label}
         </button>
