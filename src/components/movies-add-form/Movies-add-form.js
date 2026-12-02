@@ -1,8 +1,11 @@
+import { Context } from "../../context";
 import "./Movies-add-form.scss";
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
-const MoviewAddForm = ({ addForm }) => {
+const MoviewAddForm = () => {
   const [state, setState] = useState({ name: "", views: "" });
+
+  const { _, dispatch } = useContext(Context);
 
   const changeHandlerInput = (e) => {
     setState({ ...state, [e.target.name]: e.target.value });
@@ -14,8 +17,8 @@ const MoviewAddForm = ({ addForm }) => {
       return;
     }
     const data = { name: state.name, viewers: state.views };
-    addForm(data);
-    setState({ name: "", viewers: "" });
+    dispatch({ type: "ADD_FORM", payload: data });
+    setState({ name: "", views: "" });
   };
 
   return (

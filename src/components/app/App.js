@@ -1,5 +1,4 @@
 import React, { useContext, useState, useEffect } from "react";
-import { v4 as uuidv4 } from "uuid";
 import "./App.scss";
 import AppInfo from "../app-info/App-info";
 import SearchPanel from "../search-panel/Search-panel";
@@ -23,22 +22,6 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const { state, dispatch } = useContext(Context);
-
-  const addForm = (item) => {
-    const newItem = { name: item.name, viewers: item.viewers, id: uuidv4(), favourite: false, like: false };
-    const newArr = [...data, newItem];
-    setData(newArr);
-  };
-
-  const onToggleProp = (id, prop) => {
-    const newArr = data.map((item) => {
-      if (item.id === id) {
-        return { ...item, [prop]: !item[prop] };
-      }
-      return item;
-    });
-    setData(newArr);
-  };
 
   const updateTermHandler = (term) => {
     setTerm(term);
@@ -71,14 +54,14 @@ const App = () => {
   return (
     <div className="app font-monospace">
       <div className="content">
-        <AppInfo allMoviesCount={data.length} favouriteMovieCount={data.filter((c) => c.favourite).length} />
+        <AppInfo />
         <div className="search-panel">
           <SearchPanel updateTermHandler={updateTermHandler} />
           <AppFilter filter={filter} updateFilterHandler={updateFilterHandler} />
         </div>
         {isLoading && "Loading..."}
         <MovieList />
-        <MoviewAddForm addForm={addForm} />
+        <MoviewAddForm />
       </div>
     </div>
   );

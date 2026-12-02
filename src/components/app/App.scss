@@ -1,9 +1,9 @@
 .app {
-  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   color: #000;
+  min-height: 100vh;
 }
 
 .content {
@@ -12,8 +12,8 @@
   /* backdrop-filter: invert(80%); */
   backdrop-filter: contrast(40%);
   border-radius: 12px;
-  margin: 0 auto;
-  padding: 2rem 2rem;
+  margin: clamp(10px, 1.5vw, 20px);
+  padding: clamp(10px, 2vw, 32px) clamp(10px, 2vw, 32px);
 }
 
 .search-panel {
