@@ -12,16 +12,7 @@ const MovieList = ({ onDelete, onToggleProp }) => {
     <ul className="movie-list">
       {/* 1. Вариант для начинающим передаем свойства через item */}
       {data.map((item) => {
-        return (
-          <MovieListItem
-            key={item.id}
-            name={item.name}
-            viewers={item.viewers}
-            favourite={item.favourite}
-            like={item.like}
-            id={item.id}
-          />
-        );
+        return <MovieListItem key={item.id} {...item} />;
       })}
 
       {/* 2. Вариант (это профиссиональный подход) Деструктурируем id, через свойства передаем через spread operator или напрямую */}
