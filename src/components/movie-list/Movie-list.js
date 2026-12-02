@@ -14,13 +14,12 @@ const MovieList = ({ onDelete, onToggleProp }) => {
       {data.map((item) => {
         return (
           <MovieListItem
+            key={item.id}
             name={item.name}
             viewers={item.viewers}
-            key={item.id}
             favourite={item.favourite}
             like={item.like}
-            onDelete={() => onDelete(item.id)}
-            onToggleProp={(e) => onToggleProp(item.id, e.currentTarget.getAttribute("data-toggle"))}
+            id={item.id}
           />
         );
       })}

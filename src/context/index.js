@@ -17,6 +17,15 @@ const reducer = (state = initialValue, action) => {
       return { ...state, data: deleteArr };
     case "GET_DATA":
       return { ...state, data: payload };
+    case "ON_TOGGLE_PROP":
+      const { id, prop } = payload;
+      const toggleArr = state.data.map((item) => {
+        if (item.id === id) {
+          return { ...item, [prop]: !item[prop] };
+        }
+        return item;
+      });
+      return { ...state, data: toggleArr };
     default:
       return { state };
   }

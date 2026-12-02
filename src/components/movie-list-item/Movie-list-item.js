@@ -1,7 +1,21 @@
+import { useContext } from "react";
 import "./Movie-list-item.scss";
+import { Context } from "../../context";
 
 const MovieListItem = (props) => {
-  const { name, viewers, onDelete, onToggleProp, favourite, like } = props;
+  const { name, viewers, favourite, like, id } = props;
+
+  const { state, dispatch } = useContext(Context);
+
+  const onDelete = () => {
+    dispatch({ type: "ON_DELETE", payload: id });
+  };
+
+  const onToggleProp = (e) => {
+    const payload = { id: id, prop: e.currentTarget.getAttribute("data-toggle") };
+    dispatch({ type: "ON_TOGGLE_PROP", payload: payload });
+  };
+
   return (
     <li className={`list-group-item d-flex justify-content-between ${favourite && "favourite"} ${like && "like"}`}>
       <span onClick={onToggleProp} className="list-group-item-label" data-toggle="like">

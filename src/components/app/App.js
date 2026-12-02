@@ -24,11 +24,6 @@ const App = () => {
 
   const { state, dispatch } = useContext(Context);
 
-  const onDelete = (id) => {
-    const newArr = data.filter((c) => c.id !== id);
-    setData(newArr);
-  };
-
   const addForm = (item) => {
     const newItem = { name: item.name, viewers: item.viewers, id: uuidv4(), favourite: false, like: false };
     const newArr = [...data, newItem];
@@ -82,7 +77,7 @@ const App = () => {
           <AppFilter filter={filter} updateFilterHandler={updateFilterHandler} />
         </div>
         {isLoading && "Loading..."}
-        <MovieList onToggleProp={onToggleProp} onDelete={onDelete} />
+        <MovieList />
         <MoviewAddForm addForm={addForm} />
       </div>
     </div>
