@@ -1,7 +1,13 @@
 import "./Movie-list.scss";
 import MovieListItem from "../movie-list-item/Movie-list-item";
+import { useContext } from "react";
+import { Context } from "../../context";
+import { filterHandler, searchHandler } from "../../utilities/data";
 
-const MovieList = ({ data, onDelete, onToggleProp }) => {
+const MovieList = ({ onDelete, onToggleProp }) => {
+  const { state, dispatch } = useContext(Context);
+  const data = filterHandler(searchHandler(state.data, state.term), state.filter);
+
   return (
     <ul className="movie-list">
       {/* 1. Вариант для начинающим передаем свойства через item */}
