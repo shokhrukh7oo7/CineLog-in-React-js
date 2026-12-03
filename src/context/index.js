@@ -36,7 +36,7 @@ const reducer = (state = initialValue, action) => {
     case "ON_FILTER":
       return { ...state, filter: payload };
     default:
-      return { state };
+      return state;
   }
 };
 
